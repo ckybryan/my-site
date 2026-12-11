@@ -54,10 +54,11 @@ export const zhCN: Translation = {
     kicker: '我如何工作',
     aiTitle: 'AI原生开发。',
     aiIntro:
-      'Claude Code是我的日常工具 — 从规格到上线。不是自动补全，是并肩作战的队友。',
+      '日常主力是 T3 Code：Codex、Claude 与 Grok 并行，浏览器端的工作交给 Antigravity。从规格到上线，不是自动补全，是并肩作战的队友。',
     ai: {
-      claudeCode: '日常工具。规格 → 规划 → 实现 → 上线。',
-      subagents: '并行专家分工；在opus/sonnet/haiku之间多模型路由。',
+      t3Code: '一个工作台里三路 agent 并行。规格 → 规划 → 实现 → 上线。',
+      antigravity: 'agent 优先的 IDE，负责浏览器与界面相关的工作：界面走查、截图、现场迭代。',
+      subagents: '并行专家分工；在 claude、gpt、grok 之间多模型路由。',
       agentTeams: '编排的pr-review团队：主控 + 审查员 + 自动审批。',
       skills: '代码化的工作流 — linear → worktree → PR 一键完成。',
       mcp: 'linear、datadog、生产数据库（只读）。',
@@ -78,6 +79,7 @@ export const zhCN: Translation = {
     titleLine1: '已经交付，',
     titleLine2: '按顺序。',
     intro: '履历背后的发布与晋升，最新的排在最前。每一条日期都来自真实发生的工作。',
+    readNote: '阅读完整记录',
     items: [
       {
         date: '2026.12.11',
@@ -112,6 +114,7 @@ export const zhCN: Translation = {
         date: '2026.09.17',
         title: '首个仓库 MCP 服务器',
         detail: '第一批只读 MCP 工具，直接查询仓库实时数据，自助开放给工程团队。',
+        href: '/writing/wms-mcp-server/',
       },
       {
         date: '2026.09',

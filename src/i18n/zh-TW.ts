@@ -54,10 +54,11 @@ export const zhTW: Translation = {
     kicker: '我如何工作',
     aiTitle: 'AI原生開發。',
     aiIntro:
-      'Claude Code是我的日常工具 — 從規格到上線。不是自動補全，是並肩作戰的隊友。',
+      '日常主力是 T3 Code：Codex、Claude 與 Grok 並行，瀏覽器端的工作交給 Antigravity。從規格到上線，不是自動補全，是並肩作戰的隊友。',
     ai: {
-      claudeCode: '日常工具。規格 → 規劃 → 實作 → 上線。',
-      subagents: '並行專家分工；在opus/sonnet/haiku之間多模型路由。',
+      t3Code: '一個工作台裡三路 agent 並行。規格 → 規劃 → 實作 → 上線。',
+      antigravity: 'agent 優先的 IDE，負責瀏覽器與介面相關的工作：介面走查、截圖、現場迭代。',
+      subagents: '並行專家分工；在 claude、gpt、grok 之間多模型路由。',
       agentTeams: '編排的pr-review團隊：主控 + 審查員 + 自動審批。',
       skills: '程式碼化的工作流 — linear → worktree → PR 一鍵完成。',
       mcp: 'linear、datadog、生產資料庫（唯讀）。',
@@ -78,6 +79,7 @@ export const zhTW: Translation = {
     titleLine1: '已經交付，',
     titleLine2: '按順序。',
     intro: '履歷背後的發佈與晉升，最新的排在最前。每一條日期都來自真實發生的工作。',
+    readNote: '閱讀完整紀錄',
     items: [
       {
         date: '2026.12.11',
@@ -112,6 +114,7 @@ export const zhTW: Translation = {
         date: '2026.09.17',
         title: '首個倉庫 MCP 伺服器',
         detail: '第一批唯讀 MCP 工具，直接查詢倉庫即時資料，自助開放給工程團隊。',
+        href: '/writing/wms-mcp-server/',
       },
       {
         date: '2026.09',

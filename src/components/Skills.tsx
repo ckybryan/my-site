@@ -4,7 +4,8 @@ const Craft: React.FC = () => {
   const { t } = useLanguage();
 
   const ai: { label: string; body: string }[] = [
-    { label: 'claude code', body: t.craft.ai.claudeCode },
+    { label: 't3 code', body: t.craft.ai.t3Code },
+    { label: 'antigravity', body: t.craft.ai.antigravity },
     { label: 'subagents', body: t.craft.ai.subagents },
     { label: 'agent teams', body: t.craft.ai.agentTeams },
     { label: 'custom skills', body: t.craft.ai.skills },

@@ -51,7 +51,8 @@ export interface Translation {
     aiTitle: string;
     aiIntro: string;
     ai: {
-      claudeCode: string;
+      t3Code: string;
+      antigravity: string;
       subagents: string;
       agentTeams: string;
       skills: string;
@@ -73,10 +74,12 @@ export interface Translation {
     titleLine1: string;
     titleLine2: string;
     intro: string;
+    readNote: string;
     items: {
       date: string;
       title: string;
       detail: string;
+      href?: string;
     }[];
   };
   experience: {

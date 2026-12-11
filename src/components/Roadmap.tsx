@@ -33,10 +33,26 @@ const Roadmap: React.FC = () => {
                   {item.date}
                 </p>
                 <div className="flex-1">
-                  <h3 className="text-lg md:text-xl mb-2">{item.title}</h3>
+                  <h3 className="text-lg md:text-xl mb-2">
+                    {item.href ? (
+                      <a href={item.href} className="link-sweep">
+                        {item.title}
+                      </a>
+                    ) : (
+                      item.title
+                    )}
+                  </h3>
                   <p className="text-fg-dim text-[15px] leading-relaxed max-w-2xl">
                     {item.detail}
                   </p>
+                  {item.href && (
+                    <a
+                      href={item.href}
+                      className="mono text-xs text-fg-mute hover:text-fg transition-colors inline-block mt-3 border-b border-ink-700 pb-0.5"
+                    >
+                      {t.roadmap.readNote}
+                    </a>
+                  )}
                 </div>
               </div>
             </li>

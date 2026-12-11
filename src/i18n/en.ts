@@ -54,11 +54,13 @@ export const en: Translation = {
     kicker: 'how i work',
     aiTitle: 'AI-native development.',
     aiIntro:
-      'Claude Code is my daily driver — from spec to ship. Not a typeahead; a teammate.',
+      'T3 Code runs Codex, Claude and Grok side by side, with Antigravity for the browser-first work. From spec to ship. Not a typeahead; a teammate.',
     ai: {
-      claudeCode: 'daily driver. spec → plan → implement → ship.',
+      t3Code: 'one workspace, three agents. spec → plan → implement → ship.',
+      antigravity:
+        'agent-first IDE for the browser work: UI passes, screenshots, hands-on iteration.',
       subagents:
-        'parallel specialists; multi-model routing across opus/sonnet/haiku.',
+        'parallel specialists; multi-model routing across claude, gpt and grok.',
       agentTeams:
         'orchestrated pr-review team: lead + reviewer + auto-approver.',
       skills:
@@ -84,6 +86,7 @@ export const en: Translation = {
     titleLine2: 'in order.',
     intro:
       'The releases and the role changes behind the track record, newest first. Every date is a real one from the work itself.',
+    readNote: 'Read the field note',
     items: [
       {
         date: '2026.12.11',
@@ -120,6 +123,7 @@ export const en: Translation = {
         title: 'First warehouse MCP server',
         detail:
           'The first read-only MCP tools over live warehouse data, shipped self-serve to the engineering team.',
+        href: '/writing/wms-mcp-server/',
       },
       {
         date: '2026.09',
