@@ -45,9 +45,3 @@ Pair a test change and a product change, and the pair merges on its own once bot
 The machine stopped being the constraint. A run no longer depends on whose laptop is free or how much memory it has, and several runs go at once because each one gets its own.
 
 The teams also stopped treating a preview environment as the place where truth is discovered. The suite runs before the PR needs a human, so a preview is for looking at, not for finding out.
-
-## What I would do differently
-
-I would build the reviewer's explain path first. The first version could hold a change correctly and still cost the author a ten minute conversation to understand why. Approval is half the job. A plain sentence about what is missing is the other half, and it is the half that decides whether people trust the gate.
-
-I would also instrument the queue from the start: how long a branch waits between push and merge, and how often a person is the one who closes it. Those two numbers are the whole argument for the next release, and they are much easier to collect before the thing is popular.

@@ -44,9 +44,3 @@ The quiet change is the one that matters. A question about the warehouse stopped
 The second change is that the same server became the pattern. When another team needed the same thing, it was a second domain on the same server, with its own documentation, not a new project with its own auth story.
 
 > The value was never the protocol. It was that a person stopped being the API between an agent and a database.
-
-## What I would do differently
-
-Instrument adoption from day one. I can tell you what the server exposes. I could not tell you, in the first weeks, how many people had connected or which questions it saved, because I shipped the tool and not the counting. That is the figure that would have told me which tool to build next.
-
-I would also write the read-only boundary down as a rule, in the repo, before the first tool landed. It held. It held because everyone agreed with it, which is not the same as it being enforced.

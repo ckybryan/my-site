@@ -28,9 +28,3 @@ A person still owns the decision :: The point is to remove the wiring, not the j
 ## What changed
 
 The gap between "we should try this" and "here is a branch that tries it" collapsed to hours. That changed the kind of change people were willing to attempt, which is a bigger effect than the time saved.
-
-## What I would do differently
-
-Measure the flow from the first week. Cycle time per feature and how many product managers actually used it are the two numbers that decide whether a delivery flow is real or a demo, and I did not have either of them when it shipped.
-
-I would also write down what the flow refuses to do. The automated steps are the visible part. The boundaries, where a person must look before the machine proceeds, are the part that keeps a fast flow trustworthy.

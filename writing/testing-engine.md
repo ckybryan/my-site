@@ -34,9 +34,3 @@ Agent contract in the repo :: The rules for adding a case are written down and l
 A feature branch stops being a hope. Before a pull request is reviewed, the flows that cover the change have run against that branch, and the run carries the branches it used.
 
 The second effect is subtler. Once the suite was cheap to run, adding coverage stopped being a project. A case is a small file with a clear contract, so an agent can add one in the same pull request as the feature it covers.
-
-## What I would do differently
-
-I would make the failure classification part of the first version, not the second. The engine could tell you a case failed. It could not tell you whether the product, the test or the harness was at fault, so every red run still needed a person to read it. Classification is what turns a test result into something an agent can act on.
-
-I would also resist treating "the suite is green" as the goal. The goal is a suite that would go red if the product broke. That distinction is invisible in a pass count and very visible in a review, which is why the rules about weakening assertions ended up mattering more than the number of cases.
