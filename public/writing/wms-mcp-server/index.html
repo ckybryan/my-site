@@ -229,11 +229,11 @@
           bottleneck.
         </p>
         <p>
-          Every real task needed a fact that lived in the warehouse system: does this location hold that
-          product, how far along is this inbound shipment, what does the ledger say the stock balance is.
-          The agent could read the repository, not the system of record. So it either guessed, or it stopped
-          and asked a person. Usually me. That is not a writing problem. That is a lookup problem wearing a
-          writing problem's coat.
+          Every real task needed a fact that lived in the operations system: does this site hold that item,
+          how far along is that shipment, what does the system say the current state is. The agent could
+          read the repository, not the system of record. So it either guessed, or it stopped and asked a
+          person. Usually me. That is not a writing problem. That is a lookup problem wearing a writing
+          problem's coat.
         </p>
         <p>
           The Model Context Protocol already solved the shape of the answer: expose tools, let the agent
@@ -243,21 +243,19 @@
 
         <h2>What I shipped</h2>
         <p>
-          A read-only MCP server over live warehouse data. An agent signs in, and then it can:
+          A read-only MCP server over live operational data. An agent signs in, and then it can:
         </p>
         <ul>
-          <li>Find warehouse locations and what is on the warehouse floor.</li>
-          <li>Find product master data, plus manual items that never went through master data.</li>
-          <li>Read inventory ledger stock balances.</li>
-          <li>Follow inbound shipment receiving progress.</li>
-          <li>Read outbound work orders.</li>
-          <li>Search the warehouse knowledge base.</li>
+          <li>Look up warehouse and stock information, the same records the operations team uses.</li>
+          <li>Look up product and item reference data.</li>
+          <li>Follow shipment progress and what work is still outstanding.</li>
+          <li>Search the team's own documentation.</li>
         </ul>
         <p>
-          That is the whole surface: reads, over the same data people already use, shaped as tools an agent
-          can call in the middle of a task. It shipped as self-serve setup for both Claude Desktop and
-          Claude Code, with a staging server next to production, so the first person to try it did not need
-          me in the room.
+          That is the whole surface: reads, over data people already use, shaped as tools an agent can call
+          in the middle of a task. It shipped as self-serve setup for both Claude Desktop and Claude Code,
+          with a staging server next to production, so the first person to try it did not need me in the
+          room.
         </p>
 
         <h2>The four decisions that mattered</h2>
@@ -285,9 +283,9 @@
           <div class="card">
             <span class="k">Scope by what you can already see</span>
             <span class="v"
-              >A user reached only the facilities they could reach in the warehouse product. This one line
-              did more for trust than any amount of documentation, because it made the obvious objection
-              ("does this leak another site's data?") answerable in a sentence.</span
+              >A person reached only the sites their existing account already covered. This one line did
+              more for trust than any amount of documentation, because it made the obvious objection ("does
+              this leak another site's data?") answerable in a sentence.</span
             >
           </div>
           <div class="card">
@@ -307,9 +305,9 @@
           exists.
         </p>
         <p>
-          The second change is that the same server became the pattern. When the merchant domain needed the
-          same thing, it was a second domain on the same server, with its own knowledge base, not a new
-          project with its own auth story.
+          The second change is that the same server became the pattern. When another team needed the same
+          thing, it was a second domain on the same server, with its own documentation, not a new project
+          with its own auth story.
         </p>
 
         <blockquote>
