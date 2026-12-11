@@ -86,29 +86,34 @@ export const zhTW: Translation = {
         title: '測試引擎升級為 agents 可直接呼叫的託管服務',
         detail:
           '測試引擎現在同時以託管 MCP 服務的形式執行：雲端測試會讀取自身失敗並自我修正，覆蓋地圖指明改動需要哪些測試，LLM 審批器按成文規則審查每個 PR，並在測試通過後放行合併。',
+        href: '/writing/hosted-testing-service/',
       },
       {
         date: '2026.11.12',
         title: 'AI agents 錄製、剪輯並配音培訓影片',
         detail:
           'AI agents 把測試引擎裡的任意示範錄成影片，自動剪掉載入、等待與空白畫面，旁白跟著每一次點擊走，輸出帶字幕的培訓影片，營運團隊與產品經理不用現場示範就能學會新功能。',
+        href: '/writing/demo-videos/',
       },
       {
         date: '2026.10.22',
         title: '為 AI agents 打造的端到端測試引擎',
         detail:
           '一條 CLI 在已完成資料初始化的本機環境啟動倉庫、商戶與手持端應用，由 agents 撰寫並執行測試，每次發佈都帶著不會破壞生產環境的證據。',
+        href: '/writing/testing-engine/',
       },
       {
         date: '2026.09.30',
         title: '首個全自動 agentic 交付流程',
         detail: '產品經理把功能從需求一路推進到上線，中間的工程步驟由 agents 完成。',
+        href: '/writing/agentic-delivery-flow/',
       },
       {
         date: '2026.09.30',
         title: 'MCP 伺服器擴展至商戶域',
         detail:
           '唯讀工具開放倉庫與商戶域的即時資料，OAuth 登入，按使用者範圍控管，支援在 Claude Desktop 與 Claude Code 中自助安裝。',
+        href: '/writing/wms-mcp-server/',
       },
       {
         date: '2026.09.17',

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The tests started filming the product | Bryan Chan</title>
+    <meta name="description" content="The engine&#x27;s scripted demos became narrated training videos: record the flow, cut the dead time, time the voiceover to each click, ship a captioned MP4." />
+    <meta property="og:title" content="The tests started filming the product" />
+    <meta property="og:description" content="The engine&#x27;s scripted demos became narrated training videos: record the flow, cut the dead time, time the voiceover to each click, ship a captioned MP4." />
+    <meta property="og:type" content="article" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+:root {
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f1e8;
+        color: #2a2620;
+        font-family: 'Geist', system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        font-feature-settings: 'ss01', 'cv11';
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        max-width: 44rem;
+        margin: 0 auto;
+        padding: 1.75rem 1.5rem 6rem;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid #ded7c4;
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #8f887a;
+      }
+      .topbar a {
+        text-decoration: none;
+      }
+      .topbar a:hover {
+        color: #2a2620;
+      }
+      .label {
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 0.72rem;
+        color: #6b6152;
+      }
+      header.post,
+      header.list {
+        padding: 4rem 0 2.5rem;
+        border-bottom: 1px solid #ded7c4;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 2.9rem);
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        font-weight: 600;
+        margin: 1rem 0 0;
+        max-width: 26ch;
+      }
+      .standfirst {
+        margin: 1.25rem 0 0;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #5d574c;
+        max-width: 38rem;
+      }
+      .meta {
+        margin-top: 1.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.25rem;
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+        color: #8f887a;
+      }
+      article {
+        padding: 2.75rem 0 0;
+      }
+      h2 {
+        font-size: 1.35rem;
+        letter-spacing: -0.02em;
+        font-weight: 600;
+        margin: 2.75rem 0 0.9rem;
+      }
+      h3 {
+        font-size: 1.02rem;
+        font-weight: 600;
+        margin: 1.9rem 0 0.45rem;
+      }
+      p {
+        margin: 0 0 1.1rem;
+      }
+      ul,
+      ol {
+        margin: 0 0 1.1rem;
+        padding-left: 1.25rem;
+      }
+      li {
+        margin-bottom: 0.55rem;
+      }
+      li::marker {
+        color: #b8b09b;
+      }
+      code {
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 0.9em;
+        background: #ede8dc;
+        padding: 0.1em 0.35em;
+      }
+      .cards {
+        display: grid;
+        gap: 0;
+        border-top: 1px solid #ded7c4;
+        margin: 1.4rem 0 1.6rem;
+      }
+      .card {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid #ded7c4;
+      }
+      .card .k {
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #8f887a;
+      }
+      .card .v {
+        font-size: 0.98rem;
+        color: #2a2620;
+      }
+      blockquote {
+        margin: 1.6rem 0;
+        padding: 0.2rem 0 0.2rem 1.15rem;
+        border-left: 2px solid #3a2e1e;
+        color: #2a2620;
+        font-size: 1.05rem;
+      }
+      blockquote p {
+        margin: 0;
+      }
+      .note {
+        margin: 2.5rem 0 0;
+        padding: 1.1rem 1.25rem;
+        background: #ede8dc;
+        border: 1px solid #ded7c4;
+        font-size: 0.95rem;
+        color: #5d574c;
+      }
+      footer.post,
+      footer.list {
+        margin-top: 3.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #ded7c4;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem;
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #8f887a;
+      }
+      footer.list {
+        display: block;
+      }
+      footer.post a,
+      footer.list a {
+        text-decoration: none;
+      }
+      footer.post a:hover,
+      footer.list a:hover {
+        color: #2a2620;
+      }
+      ol.notes {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-bottom: 1px solid #ded7c4;
+      }
+      ol.notes li {
+        border-top: 1px solid #ded7c4;
+      }
+      ol.notes li:first-child {
+        border-top: 0;
+      }
+      .entry {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        padding: 1.6rem 0;
+        text-decoration: none;
+      }
+      .entry .d {
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+        color: #8f887a;
+      }
+      .entry h2 {
+        font-size: 1.3rem;
+        letter-spacing: -0.02em;
+        font-weight: 600;
+        margin: 0;
+      }
+      .entry p {
+        margin: 0;
+        color: #5d574c;
+        font-size: 1rem;
+      }
+      .entry:hover h2 {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        text-decoration-thickness: 1px;
+      }
+      .more {
+        margin-top: 2.5rem;
+        font-size: 0.95rem;
+        color: #6b6152;
+      }
+      @media (min-width: 640px) {
+        .card {
+          grid-template-columns: 11rem 1fr;
+          gap: 1.5rem;
+          align-items: baseline;
+        }
+        .entry {
+          grid-template-columns: 7rem 1fr;
+          gap: 1.75rem;
+          align-items: baseline;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="topbar">
+        <a href="/">Bryan Chan</a>
+        <a href="/writing/">Field notes</a>
+      </nav>
+
+      <header class="post">
+        <p class="label">Field note 04 / Video automation</p>
+        <h1>The tests started filming the product</h1>
+        <p class="standfirst">We already had scripted demo flows. Turning them into training videos was the difference between a demo that proves something and a demo someone can learn from.</p>
+        <div class="meta">
+          <span>2026-11-12</span>
+          <span>Automated video, local text to speech</span>
+        </div>
+      </header>
+
+      <article>
+        <h2>The problem</h2>
+        <p>Every feature needed a walkthrough. Someone recorded a screen, fumbled the pacing, forgot to mention the thing that matters, and then the video was stale a month later because the UI moved.</p>
+        <p>The team already had the flows. A demo card drives a feature the way a person would: open the page, fill the field, click the thing. If the flow is the script, the video is just the output.</p>
+        <h2>What I shipped</h2>
+        <p>A command that films a demo card and produces a finished MP4.</p>
+        <p>It drives the card with a real browser and records it. Then it edits: loading screens, blank frames and static idle waits are removed, explicit waits the card declared are fast-forwarded instead of left as dead air, and the remaining footage is joined with short crossfades.</p>
+        <p>Narration is written next to the card, one line per action, so the explanation lives with the flow instead of in a script someone has to find. The voice is synthesised locally, timed to each click and each typing burst. The renderer adds a cursor that glides rather than teleports, a spotlight on the element a line is describing, click sounds, a music bed, captions, an accessibility subtitle file, chapter markers, and a title and summary card.</p>
+        <div class="cards">
+          <div class="card"><span class="k">The flow is the source of truth</span><span class="v">No separate script, no separate recording session. If the flow still passes, the video can be re-rendered. If it fails, the video is wrong and you know before anyone watches it.</span></div>
+          <div class="card"><span class="k">Narration beside the case</span><span class="v">The words live in the repo next to the steps they describe, so a product change and its explanation move in the same pull request.</span></div>
+          <div class="card"><span class="k">Cut the waiting, keep the proof</span><span class="v">A demo video used to be ten minutes of a person waiting for a page. The interesting part is the action and the result.</span></div>
+          <div class="card"><span class="k">Re-voice without touching the stack</span><span class="v">A saved recording can be rendered again with new narration, which is what makes a fix to one sentence cheap.</span></div>
+        </div>
+        <h2>What changed</h2>
+        <p>The video stopped being a deliverable someone had to schedule. A feature's walkthrough is written once, rendered on demand, and it looks the same every time.</p>
+        <p>The audience changed too. This is training content, not release evidence: operations teams and product managers learn a new feature from a two minute video instead of a live walkthrough, and the person who built it does not have to be in the room.</p>
+        <h2>What I would do differently</h2>
+        <p>I would treat narration as a reviewable artifact from the first day. The engineering around the video was the easy part. The sentence that explains why a step matters is the part that takes a human, and it deserves the same review as the code it describes.</p>
+        <p>I would also record the intent behind each cut, not just the cut. When a render looks wrong three months later, the useful question is why that footage was removed, and that answer lived in a commit message instead of in the card.</p>
+      </article>
+
+      <footer class="post">
+        <a href="/writing/#demo-videos">All field notes</a>
+        <a href="/#track">Back to the track record</a>
+      </footer>
+    </div>
+  </body>
+</html>

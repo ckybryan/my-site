@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Testing became a service the agents call | Bryan Chan</title>
+    <meta name="description" content="The testing engine grew into a hosted service agents call over MCP, with self-correcting runs, coverage maps, and merges gated on a passing run." />
+    <meta property="og:title" content="Testing became a service the agents call" />
+    <meta property="og:description" content="The testing engine grew into a hosted service agents call over MCP, with self-correcting runs, coverage maps, and merges gated on a passing run." />
+    <meta property="og:type" content="article" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+:root {
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f1e8;
+        color: #2a2620;
+        font-family: 'Geist', system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        font-feature-settings: 'ss01', 'cv11';
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        max-width: 44rem;
+        margin: 0 auto;
+        padding: 1.75rem 1.5rem 6rem;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid #ded7c4;
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #8f887a;
+      }
+      .topbar a {
+        text-decoration: none;
+      }
+      .topbar a:hover {
+        color: #2a2620;
+      }
+      .label {
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 0.72rem;
+        color: #6b6152;
+      }
+      header.post,
+      header.list {
+        padding: 4rem 0 2.5rem;
+        border-bottom: 1px solid #ded7c4;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 2.9rem);
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        font-weight: 600;
+        margin: 1rem 0 0;
+        max-width: 26ch;
+      }
+      .standfirst {
+        margin: 1.25rem 0 0;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #5d574c;
+        max-width: 38rem;
+      }
+      .meta {
+        margin-top: 1.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.25rem;
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+        color: #8f887a;
+      }
+      article {
+        padding: 2.75rem 0 0;
+      }
+      h2 {
+        font-size: 1.35rem;
+        letter-spacing: -0.02em;
+        font-weight: 600;
+        margin: 2.75rem 0 0.9rem;
+      }
+      h3 {
+        font-size: 1.02rem;
+        font-weight: 600;
+        margin: 1.9rem 0 0.45rem;
+      }
+      p {
+        margin: 0 0 1.1rem;
+      }
+      ul,
+      ol {
+        margin: 0 0 1.1rem;
+        padding-left: 1.25rem;
+      }
+      li {
+        margin-bottom: 0.55rem;
+      }
+      li::marker {
+        color: #b8b09b;
+      }
+      code {
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 0.9em;
+        background: #ede8dc;
+        padding: 0.1em 0.35em;
+      }
+      .cards {
+        display: grid;
+        gap: 0;
+        border-top: 1px solid #ded7c4;
+        margin: 1.4rem 0 1.6rem;
+      }
+      .card {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid #ded7c4;
+      }
+      .card .k {
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #8f887a;
+      }
+      .card .v {
+        font-size: 0.98rem;
+        color: #2a2620;
+      }
+      blockquote {
+        margin: 1.6rem 0;
+        padding: 0.2rem 0 0.2rem 1.15rem;
+        border-left: 2px solid #3a2e1e;
+        color: #2a2620;
+        font-size: 1.05rem;
+      }
+      blockquote p {
+        margin: 0;
+      }
+      .note {
+        margin: 2.5rem 0 0;
+        padding: 1.1rem 1.25rem;
+        background: #ede8dc;
+        border: 1px solid #ded7c4;
+        font-size: 0.95rem;
+        color: #5d574c;
+      }
+      footer.post,
+      footer.list {
+        margin-top: 3.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #ded7c4;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem;
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #8f887a;
+      }
+      footer.list {
+        display: block;
+      }
+      footer.post a,
+      footer.list a {
+        text-decoration: none;
+      }
+      footer.post a:hover,
+      footer.list a:hover {
+        color: #2a2620;
+      }
+      ol.notes {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-bottom: 1px solid #ded7c4;
+      }
+      ol.notes li {
+        border-top: 1px solid #ded7c4;
+      }
+      ol.notes li:first-child {
+        border-top: 0;
+      }
+      .entry {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        padding: 1.6rem 0;
+        text-decoration: none;
+      }
+      .entry .d {
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+        color: #8f887a;
+      }
+      .entry h2 {
+        font-size: 1.3rem;
+        letter-spacing: -0.02em;
+        font-weight: 600;
+        margin: 0;
+      }
+      .entry p {
+        margin: 0;
+        color: #5d574c;
+        font-size: 1rem;
+      }
+      .entry:hover h2 {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        text-decoration-thickness: 1px;
+      }
+      .more {
+        margin-top: 2.5rem;
+        font-size: 0.95rem;
+        color: #6b6152;
+      }
+      @media (min-width: 640px) {
+        .card {
+          grid-template-columns: 11rem 1fr;
+          gap: 1.5rem;
+          align-items: baseline;
+        }
+        .entry {
+          grid-template-columns: 7rem 1fr;
+          gap: 1.75rem;
+          align-items: baseline;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="topbar">
+        <a href="/">Bryan Chan</a>
+        <a href="/writing/">Field notes</a>
+      </nav>
+
+      <header class="post">
+        <p class="label">Field note 05 / Agent tooling</p>
+        <h1>Testing became a service the agents call</h1>
+        <p class="standfirst">Agents wrote the code, and a person still ran the tests and approved the result. The fix was not a faster person. It was giving the agent a service to call.</p>
+        <div class="meta">
+          <span>2026-12-11</span>
+          <span>Hosted platform, MCP, automated review</span>
+        </div>
+      </header>
+
+      <article>
+        <h2>The problem</h2>
+        <p>Every change to a service needed somebody to run the end-to-end flows, read the result, judge it, and approve the pull request. That person was usually me, and the queue grew with the codebase.</p>
+        <p>The engine that ran those flows already existed. What it did not have was a way to serve an agent: it lived on a laptop, it needed a warm stack, and a run was something you watched rather than something you asked for.</p>
+        <h2>What I shipped</h2>
+        <p>The engine now runs as a service with an MCP endpoint in front of it.</p>
+        <p>An agent sizes the change, asks for the suites it covers, and starts a run. The run happens in the cloud on its own machine, so several can go at once and none of them touch a developer laptop. While it runs the agent can follow it, and afterwards it can read the logs, watch the recorded video, and compare the outcome against the main branch.</p>
+        <p>That closes the loop the agent was missing. It reads why a case failed, decides whether the test, the product or the harness is at fault, fixes the thing it owns, and runs again.</p>
+        <div class="cards">
+          <div class="card"><span class="k">The run is a record, not a session</span><span class="v">Every run keeps its state, its result and its video, so a failed run can be read later by someone who was not there. Gating a merge needs evidence that survives the tab being closed.</span></div>
+          <div class="card"><span class="k">Failures get a verdict</span><span class="v">A failure is not a red X, it is a classification: a product bug, a test that disagrees with the product, a harness problem, or something already failing on main. An agent that cannot classify cannot self-correct.</span></div>
+          <div class="card"><span class="k">Coverage lives next to the code</span><span class="v">Each app has a map from code areas to the suites that cover them, so a branch asks which tests it needs instead of guessing. Maps are reviewed like code.</span></div>
+          <div class="card"><span class="k">Merge is gated on the run</span><span class="v">An automated reviewer grades a pull request against written rules and hard gates: are the right tests in place and passing, and are trusted files untouched? It approves what passes and says in plain words why it held anything else.</span></div>
+        </div>
+        <h2>The part that was not obvious</h2>
+        <p>Gating merges on a machine is a trust problem before it is a technical one. Two things made it workable.</p>
+        <p>The rules are written down, in the repository, where anyone can read them and argue with them. A reviewer that cannot be quoted is a black box, and a black box gets bypassed the first busy week.</p>
+        <p>And the reviewer cannot approve its own machinery. Changes to the pipeline configuration, to ownership, or to the rules themselves always go to a person. That single carve-out did more for the design than any amount of tuning.</p>
+        <h2>What changed</h2>
+        <p>Pair a test change and a product change, and the pair merges on its own once both sides pass. The engineer does not sit in the middle waiting for two checks, and the change still carries evidence.</p>
+        <p>The teams also stopped treating a preview environment as the place where truth is discovered. The suite runs before the PR needs a human, so a preview is for looking at, not for finding out.</p>
+        <h2>What I would do differently</h2>
+        <p>I would build the reviewer's explain path first. The first version could hold a change correctly and still cost the author a ten minute conversation to understand why. Approval is half the job. A plain sentence about what is missing is the other half, and it is the half that decides whether people trust the gate.</p>
+        <p>I would also instrument the queue from the start: how long a branch waits between push and merge, and how often a person is the one who closes it. Those two numbers are the whole argument for the next release, and they are much easier to collect before the thing is popular.</p>
+      </article>
+
+      <footer class="post">
+        <a href="/writing/#hosted-testing-service">All field notes</a>
+        <a href="/#track">Back to the track record</a>
+      </footer>
+    </div>
+  </body>
+</html>

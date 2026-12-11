@@ -16,7 +16,7 @@
       rel="stylesheet"
     />
     <style>
-      :root {
+:root {
         color-scheme: light;
       }
       * {
@@ -66,6 +66,7 @@
         font-size: 0.72rem;
         color: #6b6152;
       }
+      header.post,
       header.list {
         padding: 4rem 0 2.5rem;
         border-bottom: 1px solid #ded7c4;
@@ -76,13 +77,126 @@
         letter-spacing: -0.035em;
         font-weight: 600;
         margin: 1rem 0 0;
+        max-width: 26ch;
       }
       .standfirst {
         margin: 1.25rem 0 0;
         font-size: 1.1rem;
         line-height: 1.6;
         color: #5d574c;
-        max-width: 36rem;
+        max-width: 38rem;
+      }
+      .meta {
+        margin-top: 1.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.25rem;
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+        color: #8f887a;
+      }
+      article {
+        padding: 2.75rem 0 0;
+      }
+      h2 {
+        font-size: 1.35rem;
+        letter-spacing: -0.02em;
+        font-weight: 600;
+        margin: 2.75rem 0 0.9rem;
+      }
+      h3 {
+        font-size: 1.02rem;
+        font-weight: 600;
+        margin: 1.9rem 0 0.45rem;
+      }
+      p {
+        margin: 0 0 1.1rem;
+      }
+      ul,
+      ol {
+        margin: 0 0 1.1rem;
+        padding-left: 1.25rem;
+      }
+      li {
+        margin-bottom: 0.55rem;
+      }
+      li::marker {
+        color: #b8b09b;
+      }
+      code {
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 0.9em;
+        background: #ede8dc;
+        padding: 0.1em 0.35em;
+      }
+      .cards {
+        display: grid;
+        gap: 0;
+        border-top: 1px solid #ded7c4;
+        margin: 1.4rem 0 1.6rem;
+      }
+      .card {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid #ded7c4;
+      }
+      .card .k {
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #8f887a;
+      }
+      .card .v {
+        font-size: 0.98rem;
+        color: #2a2620;
+      }
+      blockquote {
+        margin: 1.6rem 0;
+        padding: 0.2rem 0 0.2rem 1.15rem;
+        border-left: 2px solid #3a2e1e;
+        color: #2a2620;
+        font-size: 1.05rem;
+      }
+      blockquote p {
+        margin: 0;
+      }
+      .note {
+        margin: 2.5rem 0 0;
+        padding: 1.1rem 1.25rem;
+        background: #ede8dc;
+        border: 1px solid #ded7c4;
+        font-size: 0.95rem;
+        color: #5d574c;
+      }
+      footer.post,
+      footer.list {
+        margin-top: 3.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #ded7c4;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem;
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #8f887a;
+      }
+      footer.list {
+        display: block;
+      }
+      footer.post a,
+      footer.list a {
+        text-decoration: none;
+      }
+      footer.post a:hover,
+      footer.list a:hover {
+        color: #2a2620;
       }
       ol.notes {
         list-style: none;
@@ -130,23 +244,12 @@
         font-size: 0.95rem;
         color: #6b6152;
       }
-      footer.list {
-        margin-top: 3.5rem;
-        padding-top: 1.5rem;
-        border-top: 1px solid #ded7c4;
-        font-family: 'Geist Mono', ui-monospace, monospace;
-        font-size: 0.72rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: #8f887a;
-      }
-      footer.list a {
-        text-decoration: none;
-      }
-      footer.list a:hover {
-        color: #2a2620;
-      }
       @media (min-width: 640px) {
+        .card {
+          grid-template-columns: 11rem 1fr;
+          gap: 1.5rem;
+          align-items: baseline;
+        }
         .entry {
           grid-template-columns: 7rem 1fr;
           gap: 1.75rem;
@@ -172,23 +275,56 @@
       </header>
 
       <ol class="notes">
-        <li>
+        <li id="hosted-testing-service">
+          <a class="entry" href="/writing/hosted-testing-service/">
+            <span class="d">2026-12-11</span>
+            <div>
+              <h2>Testing became a service the agents call</h2>
+              <p>The testing engine grew into a hosted service agents call over MCP, with self-correcting runs, coverage maps, and merges gated on a passing run.</p>
+            </div>
+          </a>
+        </li>
+        <li id="demo-videos">
+          <a class="entry" href="/writing/demo-videos/">
+            <span class="d">2026-11-12</span>
+            <div>
+              <h2>The tests started filming the product</h2>
+              <p>The engine&#x27;s scripted demos became narrated training videos: record the flow, cut the dead time, time the voiceover to each click, ship a captioned MP4.</p>
+            </div>
+          </a>
+        </li>
+        <li id="testing-engine">
+          <a class="entry" href="/writing/testing-engine/">
+            <span class="d">2026-10-22</span>
+            <div>
+              <h2>A testing engine AI agents could actually drive</h2>
+              <p>One CLI that brings the whole stack up on seeded data, runs real workflows and writes evidence per run, with a repo shaped so an agent can add a test without breaking the contract.</p>
+            </div>
+          </a>
+        </li>
+        <li id="agentic-delivery-flow">
+          <a class="entry" href="/writing/agentic-delivery-flow/">
+            <span class="d">2026-09-30</span>
+            <div>
+              <h2>The first feature shipped by a product manager</h2>
+              <p>The first delivery flow where a product manager takes a feature from request to shipped, with the engineering steps in between automated.</p>
+            </div>
+          </a>
+        </li>
+        <li id="wms-mcp-server">
           <a class="entry" href="/writing/wms-mcp-server/">
             <span class="d">2026-09-17</span>
             <div>
               <h2>The MCP server that let agents read the warehouse</h2>
-              <p>
-                First read-only MCP server over live warehouse data, the four decisions that made it safe to
-                hand to a coding agent, and what changed once a lookup stopped being a question for a
-                person.
-              </p>
+              <p>First read-only MCP server over live warehouse data, the four decisions that made it safe to hand to a coding agent, and what changed once a lookup stopped being a question for a person.</p>
             </div>
           </a>
         </li>
       </ol>
 
       <p class="more">
-        One note so far. The rest of the roadmap follows, newest first, as each one gets written up.
+        5 notes so far, one per milestone, newest first. The rest of the roadmap follows as each one
+        gets written up.
       </p>
 
       <footer class="list">

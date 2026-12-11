@@ -93,30 +93,35 @@ export const en: Translation = {
         title: 'Testing engine became a hosted service agents call',
         detail:
           'The testing engine now also runs as a hosted MCP service: cloud runs that read their own failures and self-correct, coverage maps that name the suites a change needs, and an LLM approver that grades each pull request against written rules and gates the merge on a passing run.',
+        href: '/writing/hosted-testing-service/',
       },
       {
         date: '2026.11.12',
         title: 'AI agents film, cut and narrate training videos',
         detail:
           'AI agents shoot any demo in the testing engine, cut the loading, idle waits and dead footage, time the narration to every click and render a captioned training video, so operations teams and product managers learn a new feature without a live walkthrough.',
+        href: '/writing/demo-videos/',
       },
       {
         date: '2026.10.22',
         title: 'End-to-end testing engine for AI agents',
         detail:
           'One CLI stands up the warehouse, merchant and handheld apps on seeded local data, AI agents write and run the suites, and every release carries evidence it will not break production.',
+        href: '/writing/testing-engine/',
       },
       {
         date: '2026.09.30',
         title: 'First fully automated agentic delivery flow',
         detail:
           'A product manager takes a feature from request to shipped end to end, with the engineering steps in between automated.',
+        href: '/writing/agentic-delivery-flow/',
       },
       {
         date: '2026.09.30',
         title: 'MCP server extended to the merchant domain',
         detail:
           'Read-only tools over live warehouse and merchant domain data, behind OAuth sign-in and per-user scoping, self-serve in Claude Desktop and Claude Code.',
+        href: '/writing/wms-mcp-server/',
       },
       {
         date: '2026.09.17',
