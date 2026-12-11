@@ -4,20 +4,22 @@ label: Field note 05 / Agent tooling
 date: 2026-12-11
 context: Hosted platform, MCP, automated review
 summary: The testing engine grew into a hosted service agents call over MCP, with self-correcting runs, coverage maps, and merges gated on a passing run.
-standfirst: Agents wrote the code, and a person still ran the tests and approved the result. The fix was not a faster person. It was giving the agent a service to call.
+standfirst: Running the whole stack on a laptop set the ceiling, and a person judging every run set the pace. Moving the engine into the cloud lifted both.
 ---
 
 ## The problem
 
-Every change to a service needed somebody to run the end-to-end flows, read the result, judge it, and approve the pull request. That person was usually me, and the queue grew with the codebase.
+The engine ran on a laptop. Every app, the database, the browser, the seeded data: the whole stack on your own machine, and a full run took that machine out of commission for as long as it ran. It wanted a fast laptop, a warm stack and a quiet hour. Two people could not run at once, and a coding agent could not run at all unless someone lent it a machine.
 
-The engine that ran those flows already existed. What it did not have was a way to serve an agent: it lived on a laptop, it needed a warm stack, and a run was something you watched rather than something you asked for.
+That was the ceiling. The tests were fine. Where they ran was the problem.
+
+The second half was the approval. Every change needed a person to run the flows, read the result, judge it, and approve the pull request. That person was usually me, and the queue grew with the codebase.
 
 ## What I shipped
 
-The engine now runs as a service with an MCP endpoint in front of it.
+The engine now runs as a service with an MCP endpoint in front of it. A run gets its own machine in the cloud, so nothing lands on a developer laptop.
 
-An agent sizes the change, asks for the suites it covers, and starts a run. The run happens in the cloud on its own machine, so several can go at once and none of them touch a developer laptop. While it runs the agent can follow it, and afterwards it can read the logs, watch the recorded video, and compare the outcome against the main branch.
+An agent sizes the change, asks for the suites it covers, and starts a run. While it runs the agent can follow it, and afterwards it can read the logs, watch the recorded video, and compare the outcome against the main branch.
 
 That closes the loop the agent was missing. It reads why a case failed, decides whether the test, the product or the harness is at fault, fixes the thing it owns, and runs again.
 
@@ -39,6 +41,8 @@ And the reviewer cannot approve its own machinery. Changes to the pipeline confi
 ## What changed
 
 Pair a test change and a product change, and the pair merges on its own once both sides pass. The engineer does not sit in the middle waiting for two checks, and the change still carries evidence.
+
+The machine stopped being the constraint. A run no longer depends on whose laptop is free or how much memory it has, and several runs go at once because each one gets its own.
 
 The teams also stopped treating a preview environment as the place where truth is discovered. The suite runs before the PR needs a human, so a preview is for looking at, not for finding out.
 
