@@ -87,9 +87,9 @@ export const en: Translation = {
     items: [
       {
         date: '2026.12.11',
-        title: 'Testing became a service agents run and self-correct',
+        title: 'Testing engine became a hosted service agents call',
         detail:
-          'A hosted platform behind an MCP server starts multi-service test runs in the cloud and hands the agent logs, videos and a main-branch comparison, so the agent decides whether the test, the product or the harness is at fault, fixes it and reruns until it passes. Coverage maps name the suites a change needs, and an LLM approver grades each pull request against written rules and gates the merge on a passing run.',
+          'The testing engine now also runs as a hosted MCP service: cloud runs that read their own failures and self-correct, coverage maps that name the suites a change needs, and an LLM approver that grades each pull request against written rules and gates the merge on a passing run.',
       },
       {
         date: '2026.11.12',
@@ -153,7 +153,8 @@ export const en: Translation = {
         title: 'Lead AI Platform Engineer',
         responsibilities: [
           'Put AI agents on video production: an agent shoots a feature demo, cuts the dead footage and idle waits, times the voiceover to each click and renders a captioned training video that operations teams and product managers learn from.',
-          'Turned testing into a service AI agents call: a hosted platform behind an MCP server runs real multi-service suites in the cloud, the agent fixes what failed and reruns, coverage maps name the suites a change needs, and an LLM approver gates merges on passing runs.',
+          'Built the team\'s end-to-end testing engine: AI agents write and run tests against a seeded local stack, so every release carries evidence it will not break production.',
+          'Extended that engine into a hosted MCP service agents call: cloud runs that read their own failures and self-correct, coverage maps that name the suites a change needs, and an LLM approver that gates merges on a passing run.',
           'Released the first WMS MCP server, extended to the merchant domain: read-only tools exposing live warehouse and merchant domain data, behind OAuth sign-in and per-user scoping.',
           'Shipped the first fully automated agentic delivery flow, where a product manager takes a feature from request to shipped end to end.',
           'Built and operate a fleet of production AI agents on shared internal tooling — PR review and approval, documentation maintenance, release automation.',
