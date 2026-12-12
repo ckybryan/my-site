@@ -161,15 +161,11 @@ export const en: Translation = {
       leadAiPlatform: {
         title: 'Lead AI Platform Engineer',
         responsibilities: [
-          'Put AI agents on video production: an agent shoots a feature demo, cuts the dead footage and idle waits, times the voiceover to each click and renders a captioned training video that operations teams and product managers learn from.',
-          'Built the team\'s end-to-end testing engine: AI agents write and run tests against a seeded local stack, so every release carries evidence it will not break production.',
-          'Extended that engine into a hosted MCP service agents call: cloud runs that read their own failures and self-correct, coverage maps that name the suites a change needs, and an LLM approver that gates merges on a passing run.',
-          'Released the first WMS MCP server, extended to the merchant domain: read-only tools exposing live warehouse and merchant domain data, behind OAuth sign-in and per-user scoping.',
-          'Shipped the first fully automated agentic delivery flow, where a product manager takes a feature from request to shipped end to end.',
-          'Built and operate a fleet of production AI agents on shared internal tooling — PR review and approval, documentation maintenance, release automation.',
-          'Shipped the company\'s first LLM-powered feature, with a reusable multi-provider LLM integration layer.',
-          'Made agentic AI the core delivery workflow — AI-driven testing, releases, and code review.',
-          'Trained the engineering team on AI-assisted development: presented GoBolt\'s AI workflow and onboarded engineers to Claude Code.',
+          'Built the testing and verification platform: a Docker engine that stood the whole stack up locally, then a hosted service agents call over MCP, where runs self-correct and a merge is gated on the evidence',
+          'Released the first MCP servers over live operational data: read-only, OAuth sign-in, per-user scoping, self-serve setup for Claude Desktop and Claude Code',
+          'Made agentic AI the core delivery workflow: production agents for PR review and approval, documentation and releases, with merges gated on a passing run',
+          'Shipped the company\'s first LLM-powered feature, on a reusable multi-provider LLM integration layer',
+          'Trained the engineering team on AI-assisted development: presented the workflow and onboarded engineers onto coding agents',
         ],
       },
       leadEngineer: {

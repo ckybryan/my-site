@@ -4,14 +4,14 @@
 export const CAREER_START = { year: 2017, month: 11 } as const; // first day at GoBolt, as a frontend intern
 
 /**
- * Years in the industry, counting the year in progress.
+ * Whole years completed in the industry.
  *
- * Joined November 2017, so October 2026 reads 8 years and 11 months, which this reports as 9. That
- * matches how the figure is spoken and written ("9 years now"), and it does not jump to 10 until the
- * twelfth month has actually started. Whole calendar-year subtraction would read 10 from January 2027.
+ * Joined November 2017, so December 2026 reads 9 years and 1 month, which this reports as 9. The
+ * in-progress year is not counted: saying 10 in the tenth year overstates the record, and the figure
+ * has to survive being read against the dates on the roadmap. Rolls to 10 in November 2027.
  */
 export function careerYears(now: Date = new Date()): number {
   const months =
     (now.getFullYear() - CAREER_START.year) * 12 + (now.getMonth() + 1 - CAREER_START.month);
-  return Math.max(0, Math.ceil(months / 12));
+  return Math.max(0, Math.floor(months / 12));
 }
