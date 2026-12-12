@@ -3,23 +3,25 @@ title: A testing engine AI agents could actually drive
 label: Field note 03 / Testing
 date: 2026-10-22
 context: End-to-end testing
-summary: One CLI that brings the whole stack up on seeded data, runs real workflows and writes evidence per run, with a repo shaped so an agent can add a test without breaking the contract.
-standfirst: Agents were writing features faster than anyone could prove they worked. So the testing engine became a repo an agent could operate on its own.
+summary: The first engine stood the whole stack up in Docker on one machine, seeded a database, and let an agent prove its own change instead of asking a person to trust it.
+standfirst: AI was writing more code than anyone could review by reading it. The first answer was a way to make a change prove itself, locally, before a person looked.
 ---
 
 ## The problem
 
-Our end-to-end tests were scripts with folklore around them. You needed the right environment, the right seed data, the right order of commands, and a person who had done it before. That worked when a person ran them. It stopped working when the code was written by something that had never seen the setup.
+I did not trust the code. Not because the agents wrote it badly, but because there was so much of it, arriving so fast, that review could not keep up. A diff tells you what changed. It does not tell you whether the thing still works, and at that volume nobody can hold the whole system in their head.
 
-An agent that cannot stand up the system cannot test the system. It will also invent a reason the failure is not its fault.
+That is a verification problem, and reading more carefully does not solve it. It gets solved by making the change produce evidence: stand the system up, run the real flows against the change, and let the result be something a person can check in a minute.
+
+So the first version was local. Docker brought up the servers, the agent seeded the database, and the agent ran the flows itself.
 
 ## What I shipped
 
-One CLI for the team. It stands up the warehouse backend, the order system, the web apps and a handheld scanner app, writes the environment and seed files a run needs, then runs real workflows against them and writes a result file per run, with a machine-readable result and a JUnit report beside it.
+One CLI that stands up the warehouse backend, the order system, the web apps and a handheld scanner app in Docker, writes the environment and seed files a run needs, then runs real workflows against them and writes a result file per run, with a machine-readable result and a JUnit report beside it.
+
+The agent does the part that used to need a person: bring the stack up, seed what the tests need, run the suites that cover the change, read the outcome.
 
 The suites are case files. Each case sets up its own rows, drives the real API or the real UI, asserts, and cleans up what it created. A run records what passed, what failed, how long it took, and which branch of each app it was pointed at.
-
-The repo also carries the workflow as skills: set up a clone, add a case, add a suite, run against a branch, triage a failure, turn a suite into a demo card. That is the part that made it usable by an agent. Docs describe the system. A skill tells the agent what to do next, in order, with the checks that prove it worked.
 
 :::cards
 One command, no folklore :: Setup is not a checklist in someone's head. It is a command that ends with a smoke test passing, and if it fails, it says which piece is wrong.
@@ -31,6 +33,8 @@ Agent contract in the repo :: The rules for adding a case are written down and l
 
 ## What changed
 
-A feature branch stops being a hope. Before a pull request is reviewed, the flows that cover the change have run against that branch, and the run carries the branches it used.
+A feature branch stopped being a hope. Before anyone reviewed a change, the flows that cover it had run against that branch, and the run carried the branches it used. Reading a pull request became checking evidence instead of guessing at consequences.
 
-The second effect is subtler. Once the suite was cheap to run, adding coverage stopped being a project. A case is a small file with a clear contract, so an agent can add one in the same pull request as the feature it covers.
+The engine also answered the volume problem. Adding coverage stopped being a project, because a case is a small file with a clear contract and an agent can add one in the same pull request as the feature it covers.
+
+It had a hard ceiling, though. Every run needed the whole stack on one machine, and one machine can run only so many of them at once.

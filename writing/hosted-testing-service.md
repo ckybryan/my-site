@@ -3,30 +3,28 @@ title: Testing became a service the agents call
 label: Field note 05 / Agent tooling
 date: 2026-12-11
 context: Hosted platform, MCP, automated review
-summary: The testing engine grew into a hosted service agents call over MCP, with self-correcting runs, coverage maps, and merges gated on a passing run.
-standfirst: Running the whole stack on a laptop set the ceiling, and a person judging every run set the pace. Moving the engine into the cloud lifted both.
+summary: The local engine hit the limit of one laptop, so runs moved to the cloud with a throwaway environment each. The agent starts the run, reads the outcome, fixes what it owns, and merges on evidence.
+standfirst: The engine worked, and then it hit the ceiling of one machine. Moving runs into the cloud removed the ceiling, and made the whole loop something an agent could own.
 ---
 
 ## The problem
 
-The engine ran on a laptop. Every app, the database, the browser, the seeded data: the whole stack on your own machine, and a full run took that machine out of commission for as long as it ran. It wanted a fast laptop, a warm stack and a quiet hour. Two people could not run at once, and a coding agent could not run at all unless someone lent it a machine.
+The local engine proved that a change could produce evidence. It also proved how much one computer can do.
 
-That was the ceiling. The tests were fine. Where they ran was the problem.
+Every run needed the whole stack: several apps, a database, a browser, seeded data. It wanted a fast laptop, a warm stack and a quiet hour, and a full run took that machine out of commission while it worked. Two people could not run at once. A coding agent could not run at all unless somebody lent it a machine, and the number of parallel runs was capped by the specs of whichever laptop was free.
 
-The second half was the approval. Every change needed a person to run the flows, read the result, judge it, and approve the pull request. That person was usually me, and the queue grew with the codebase.
+The second half was the approval. Every change still needed a person to run the flows, read the result, judge it and approve the pull request. That person was usually me, and the queue grew with the codebase.
 
 ## What I shipped
 
-The engine now runs as a service with an MCP endpoint in front of it. A run gets its own machine in the cloud, so nothing lands on a developer laptop.
+The engine became a service with an MCP endpoint in front of it, and the runs moved into the cloud. Every run gets a throwaway environment of its own, so nothing lands on a developer laptop and nothing is left behind afterwards.
 
-An agent sizes the change, asks for the suites it covers, and starts a run. While it runs the agent can follow it, and afterwards it can read the logs, watch the recorded video, and compare the outcome against the main branch.
-
-That closes the loop the agent was missing. It reads why a case failed, decides whether the test, the product or the harness is at fault, fixes the thing it owns, and runs again.
+An agent sizes the change, asks for the suites it covers, and starts a run. The run records its outcome, and the record is the point: logs, the video, the result per case, and a comparison against the main branch. The agent reads why a case failed, decides whether the test, the product or the harness is at fault, fixes the thing it owns, and runs again. Several runs go at once because each one has its own machine.
 
 :::cards
 The run is a record, not a session :: Every run keeps its state, its result and its video, so a failed run can be read later by someone who was not there. Gating a merge needs evidence that survives the tab being closed.
+Throwaway by default :: A run builds what it needs and disappears, so an abandoned run costs nothing and a broken run cannot poison the next one.
 Failures get a verdict :: A failure is not a red X, it is a classification: a product bug, a test that disagrees with the product, a harness problem, or something already failing on main. An agent that cannot classify cannot self-correct.
-Coverage lives next to the code :: Each app has a map from code areas to the suites that cover them, so a branch asks which tests it needs instead of guessing. Maps are reviewed like code.
 Merge is gated on the run :: An automated reviewer grades a pull request against written rules and hard gates: are the right tests in place and passing, and are trusted files untouched? It approves what passes and says in plain words why it held anything else.
 :::
 
@@ -40,8 +38,8 @@ And the reviewer cannot approve its own machinery. Changes to the pipeline confi
 
 ## What changed
 
+A feature branch stops being a hope. Before a pull request is reviewed, the flows that cover the change have run against that branch, and the run carries the branches it used.
+
+The machine stopped being the constraint. A run no longer depends on whose laptop is free or how much memory it has, and the number of runs in flight is a limit someone chooses, not a property of hardware.
+
 Pair a test change and a product change, and the pair merges on its own once both sides pass. The engineer does not sit in the middle waiting for two checks, and the change still carries evidence.
-
-The machine stopped being the constraint. A run no longer depends on whose laptop is free or how much memory it has, and several runs go at once because each one gets its own.
-
-The teams also stopped treating a preview environment as the place where truth is discovered. The suite runs before the PR needs a human, so a preview is for looking at, not for finding out.

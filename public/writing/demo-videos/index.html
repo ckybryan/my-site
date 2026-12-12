@@ -5,9 +5,9 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The tests started filming the product | Bryan Chan</title>
-    <meta name="description" content="The engine&#x27;s scripted demos became narrated training videos: record the flow, cut the dead time, time the voiceover to each click, ship a captioned MP4." />
+    <meta name="description" content="Backend outcomes are easy for an agent to confirm. A frontend outcome is a picture, so the engine started recording every browser flow and turning it into a video a person can actually review." />
     <meta property="og:title" content="The tests started filming the product" />
-    <meta property="og:description" content="The engine&#x27;s scripted demos became narrated training videos: record the flow, cut the dead time, time the voiceover to each click, ship a captioned MP4." />
+    <meta property="og:description" content="Backend outcomes are easy for an agent to confirm. A frontend outcome is a picture, so the engine started recording every browser flow and turning it into a video a person can actually review." />
     <meta property="og:type" content="article" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -268,7 +268,7 @@
       <header class="post">
         <p class="label">Field note 04 / Video automation</p>
         <h1>The tests started filming the product</h1>
-        <p class="standfirst">We already had scripted demo flows. Turning them into training videos was the difference between a demo that proves something and a demo someone can learn from.</p>
+        <p class="standfirst">A passing assertion proves a button exists. It does not prove the screen makes sense. Recording the run was how frontend changes became something a person could check without redoing the work.</p>
         <div class="meta">
           <span>2026-11-12</span>
           <span>Automated video, local text to speech</span>
@@ -277,21 +277,21 @@
 
       <article>
         <h2>The problem</h2>
-        <p>Every feature needed a walkthrough. Someone recorded a screen, fumbled the pacing, forgot to mention the thing that matters, and then the video was stale a month later because the UI moved.</p>
-        <p>The team already had the flows. A demo card drives a feature the way a person would: open the page, fill the field, click the thing. If the flow is the script, the video is just the output.</p>
+        <p>A backend outcome is easy to verify. The call returns a status, a row appears, the ledger agrees, and an agent can check all of it without a human.</p>
+        <p>A frontend outcome is a picture. The assertion can pass while the layout is broken, the empty state is wrong, the modal covers the button, or the animation makes the flow unreadable. None of that shows up in a log line, and none of it is visible in a diff.</p>
+        <p>So a UI change could be fully "verified" and still be something nobody had seen. The agent had done the work; the evidence did not travel.</p>
         <h2>What I shipped</h2>
-        <p>A command that films a demo card and produces a finished MP4.</p>
-        <p>It drives the card with a real browser and records it. Then it edits: loading screens, blank frames and static idle waits are removed, explicit waits the card declared are fast-forwarded instead of left as dead air, and the remaining footage is joined with short crossfades.</p>
-        <p>Narration is written next to the card, one line per action, so the explanation lives with the flow instead of in a script someone has to find. The voice is synthesised locally, timed to each click and each typing burst. The renderer adds a cursor that glides rather than teleports, a spotlight on the element a line is describing, click sounds, a music bed, captions, an accessibility subtitle file, chapter markers, and a title and summary card.</p>
+        <p>Recording became part of the run. A browser flow is driven and filmed, and the footage is turned into a finished MP4 for that run.</p>
+        <p>The renderer does the work a person used to do in an editor: loading screens, blank frames and static idle waits are removed, declared waits are fast-forwarded instead of left as dead air, and the remaining footage is joined with short crossfades. Narration is written next to the flow, one line per action, synthesised locally and timed to each click and typing burst. On top of that: a cursor that glides rather than teleports, a spotlight on the element being described, click sounds, a music bed, captions, an accessibility subtitle file, chapter markers, and a title card.</p>
         <div class="cards">
-          <div class="card"><span class="k">The flow is the source of truth</span><span class="v">No separate script, no separate recording session. If the flow still passes, the video can be re-rendered. If it fails, the video is wrong and you know before anyone watches it.</span></div>
-          <div class="card"><span class="k">Narration beside the case</span><span class="v">The words live in the repo next to the steps they describe, so a product change and its explanation move in the same pull request.</span></div>
-          <div class="card"><span class="k">Cut the waiting, keep the proof</span><span class="v">A demo video used to be ten minutes of a person waiting for a page. The interesting part is the action and the result.</span></div>
-          <div class="card"><span class="k">Re-voice without touching the stack</span><span class="v">A saved recording can be rendered again with new narration, which is what makes a fix to one sentence cheap.</span></div>
+          <div class="card"><span class="k">The flow is the source of truth</span><span class="v">No separate script, no separate recording session. If the flow still passes, the video can be rendered again. If it fails, the recording shows where.</span></div>
+          <div class="card"><span class="k">The outcome travels with the evidence</span><span class="v">A reviewer watches the change instead of rebuilding it locally. The same file serves a pull request and a product demo.</span></div>
+          <div class="card"><span class="k">Cut the waiting, keep the proof</span><span class="v">A screen recording used to be a person waiting for a page. The interesting part is the action and what the screen does afterwards.</span></div>
+          <div class="card"><span class="k">Narration beside the flow</span><span class="v">The words live in the repo next to the steps they describe, so a product change and its explanation move in the same pull request.</span></div>
         </div>
         <h2>What changed</h2>
-        <p>The video stopped being a deliverable someone had to schedule. A feature's walkthrough is written once, rendered on demand, and it looks the same every time.</p>
-        <p>The audience changed too. This is training content, not release evidence: operations teams and product managers learn a new feature from a two minute video instead of a live walkthrough, and the person who built it does not have to be in the room.</p>
+        <p>Frontend verification stopped being a promise. A UI change arrives with a video of the flow it affects, so a reviewer sees what the agent built, including the parts no assertion covers.</p>
+        <p>The second effect was free. The same recording is a demo: operations teams and product managers learn a new feature from a short video instead of a live walkthrough, and nobody has to schedule a session to produce it.</p>
       </article>
 
       <footer class="post">
