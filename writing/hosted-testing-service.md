@@ -21,11 +21,16 @@ The engine became a service with an MCP endpoint in front of it, and the runs mo
 
 An agent sizes the change, asks for the suites it covers, and starts a run. The run records its outcome, and the record is the point: logs, the video, the result per case, and a comparison against the main branch. The agent reads why a case failed, decides whether the test, the product or the harness is at fault, fixes the thing it owns, and runs again. Several runs go at once because each one has its own machine.
 
+Then the pull request hooks in. A check on the change starts a run against the pull request head and posts the result back, so the branch carries its own proof instead of pointing at a run somebody has to go and find.
+
+The last piece is approval. An automated reviewer grades the pull request against written rules and hard gates, approves what passes, and explains in plain words why it held anything else. Pair a test change and a product change, and the pair merges on its own once both sides pass.
+
 :::cards
 The run is a record, not a session :: Every run keeps its state, its result and its video, so a failed run can be read later by someone who was not there. Gating a merge needs evidence that survives the tab being closed.
 Throwaway by default :: A run builds what it needs and disappears, so an abandoned run costs nothing and a broken run cannot poison the next one.
 Failures get a verdict :: A failure is not a red X, it is a classification: a product bug, a test that disagrees with the product, a harness problem, or something already failing on main. An agent that cannot classify cannot self-correct.
-Merge is gated on the run :: An automated reviewer grades a pull request against written rules and hard gates: are the right tests in place and passing, and are trusted files untouched? It approves what passes and says in plain words why it held anything else.
+The pull request carries its own proof :: The check runs on the pull request head and reports back to the change, so nobody has to trust a result that lives on someone else's screen.
+Merge is gated on the run :: Approval comes from the run plus the written rules, not from a person being free. What passes merges, and what does not comes back with a reason.
 :::
 
 ## The part that was not obvious
@@ -38,8 +43,6 @@ And the reviewer cannot approve its own machinery. Changes to the pipeline confi
 
 ## What changed
 
-A feature branch stops being a hope. Before a pull request is reviewed, the flows that cover the change have run against that branch, and the run carries the branches it used.
+Developers got faster in the boring way: less waiting. A branch proves itself before anyone reads it, review is about the decision instead of the mechanics, and a paired change merges once both sides pass rather than waiting on two separate checks.
 
 The machine stopped being the constraint. A run no longer depends on whose laptop is free or how much memory it has, and the number of runs in flight is a limit someone chooses, not a property of hardware.
-
-Pair a test change and a product change, and the pair merges on its own once both sides pass. The engineer does not sit in the middle waiting for two checks, and the change still carries evidence.

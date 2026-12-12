@@ -283,20 +283,22 @@
         <h2>What I shipped</h2>
         <p>The engine became a service with an MCP endpoint in front of it, and the runs moved into the cloud. Every run gets a throwaway environment of its own, so nothing lands on a developer laptop and nothing is left behind afterwards.</p>
         <p>An agent sizes the change, asks for the suites it covers, and starts a run. The run records its outcome, and the record is the point: logs, the video, the result per case, and a comparison against the main branch. The agent reads why a case failed, decides whether the test, the product or the harness is at fault, fixes the thing it owns, and runs again. Several runs go at once because each one has its own machine.</p>
+        <p>Then the pull request hooks in. A check on the change starts a run against the pull request head and posts the result back, so the branch carries its own proof instead of pointing at a run somebody has to go and find.</p>
+        <p>The last piece is approval. An automated reviewer grades the pull request against written rules and hard gates, approves what passes, and explains in plain words why it held anything else. Pair a test change and a product change, and the pair merges on its own once both sides pass.</p>
         <div class="cards">
           <div class="card"><span class="k">The run is a record, not a session</span><span class="v">Every run keeps its state, its result and its video, so a failed run can be read later by someone who was not there. Gating a merge needs evidence that survives the tab being closed.</span></div>
           <div class="card"><span class="k">Throwaway by default</span><span class="v">A run builds what it needs and disappears, so an abandoned run costs nothing and a broken run cannot poison the next one.</span></div>
           <div class="card"><span class="k">Failures get a verdict</span><span class="v">A failure is not a red X, it is a classification: a product bug, a test that disagrees with the product, a harness problem, or something already failing on main. An agent that cannot classify cannot self-correct.</span></div>
-          <div class="card"><span class="k">Merge is gated on the run</span><span class="v">An automated reviewer grades a pull request against written rules and hard gates: are the right tests in place and passing, and are trusted files untouched? It approves what passes and says in plain words why it held anything else.</span></div>
+          <div class="card"><span class="k">The pull request carries its own proof</span><span class="v">The check runs on the pull request head and reports back to the change, so nobody has to trust a result that lives on someone else's screen.</span></div>
+          <div class="card"><span class="k">Merge is gated on the run</span><span class="v">Approval comes from the run plus the written rules, not from a person being free. What passes merges, and what does not comes back with a reason.</span></div>
         </div>
         <h2>The part that was not obvious</h2>
         <p>Gating merges on a machine is a trust problem before it is a technical one. Two things made it workable.</p>
         <p>The rules are written down, in the repository, where anyone can read them and argue with them. A reviewer that cannot be quoted is a black box, and a black box gets bypassed the first busy week.</p>
         <p>And the reviewer cannot approve its own machinery. Changes to the pipeline configuration, to ownership, or to the rules themselves always go to a person. That single carve-out did more for the design than any amount of tuning.</p>
         <h2>What changed</h2>
-        <p>A feature branch stops being a hope. Before a pull request is reviewed, the flows that cover the change have run against that branch, and the run carries the branches it used.</p>
+        <p>Developers got faster in the boring way: less waiting. A branch proves itself before anyone reads it, review is about the decision instead of the mechanics, and a paired change merges once both sides pass rather than waiting on two separate checks.</p>
         <p>The machine stopped being the constraint. A run no longer depends on whose laptop is free or how much memory it has, and the number of runs in flight is a limit someone chooses, not a property of hardware.</p>
-        <p>Pair a test change and a product change, and the pair merges on its own once both sides pass. The engineer does not sit in the middle waiting for two checks, and the change still carries evidence.</p>
       </article>
 
       <footer class="post">
