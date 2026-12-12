@@ -10,7 +10,7 @@ const Craft: React.FC = () => {
     { label: 'agent teams', body: t.craft.ai.agentTeams },
     { label: 'custom skills', body: t.craft.ai.skills },
     { label: 'mcp integrations', body: t.craft.ai.mcp },
-    { label: 'slash commands', body: t.craft.ai.slashCommands },
+    { label: 'commands', body: t.craft.ai.slashCommands },
     { label: 'anthropic sdk', body: t.craft.ai.anthropicSdk },
   ];
 

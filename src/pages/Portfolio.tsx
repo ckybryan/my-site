@@ -13,7 +13,7 @@ import Footer from '../components/Footer';
 export default function Portfolio() {
   useEffect(() => {
     console.log(
-      '%cHi. This site was designed, built, and iterated with Claude Code. — bryan',
+      '%cHi. This site was designed, built, and iterated by me, with coding agents. — bryan',
       'font-family: ui-monospace, monospace; color: #2A2620; background: #F5F1E8; padding: 8px 14px; border: 1px solid #B8B09B;'
     );
   }, []);

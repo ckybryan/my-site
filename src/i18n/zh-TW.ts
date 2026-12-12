@@ -16,7 +16,7 @@ export const zhTW: Translation = {
     titleLine1: 'GoBolt首席工程師。',
     titleLine2: '生產環境的 agentic AI，不做示範。',
     description:
-      '{years} 年生產級系統經驗。如今使用 Claude Code 端到端交付產品。',
+      '{years} 年生產級系統經驗。如今在打造讓 agents 交付這些系統的平台。',
     seeWork: '查看作品',
     getInTouch: '聯絡我',
     stats: {
@@ -30,13 +30,13 @@ export const zhTW: Translation = {
     titleLine1: '持續交付，',
     titleLine2: '從頭到尾。',
     blurb:
-      '獨立打造的 iOS 與 Web 應用 — 讓實戰肌肉持續上線。完整作品集都在工作室。',
+      '獨立打造的 iOS 與 Web 應用，讓實戰肌肉持續上線。完整作品集都在工作室。',
     cta: 'www.bryanstudio.dev',
   },
   studio: {
     kicker: '幕後操盤手',
     pullQuote: '我先造出產品，再造出能造產品的工具。',
-    bio: '常駐多倫多的全端工程師。主業：在GoBolt領導架構與前端系統。副業：Bryan Studio，一家獨立工作室，交付iOS和Web應用。我寫TypeScript，用Claude Code發布產品，比大多數人更在意那些「無聊」的部分 — 錯誤處理、可觀測性、清晰的API。',
+    bio: '常駐多倫多的全端工程師。主業：在GoBolt領導架構與前端系統。副業：Bryan Studio，一家獨立工作室，交付iOS和Web應用。我寫 TypeScript，用 AI agents 發布產品，比大多數人更在意那些「無聊」的部分：錯誤處理、可觀測性、清晰的 API。',
     facts: {
       basedLabel: '所在地',
       basedValue: '加拿大多倫多',
@@ -54,7 +54,7 @@ export const zhTW: Translation = {
     kicker: '我如何工作',
     aiTitle: 'AI原生開發。',
     aiIntro:
-      '日常主力是 T3 Code：Codex、Claude 與 Grok 並行，瀏覽器端的工作交給 Antigravity。從規格到上線，不是自動補全，是並肩作戰的隊友。',
+      '日常主力是 T3 Code：Codex、Claude 與 Grok 並行，瀏覽器端的工作交給 Antigravity。從規格到上線，不是自動補全，是並肩作戰的隊友。底層的規則只有一條：改動先自證，再讓人相信。',
     ai: {
       t3Code: '一個工作台裡三路 agent 並行。規格 → 規劃 → 實作 → 上線。',
       antigravity: 'agent 優先的 IDE，負責瀏覽器與介面相關的工作：介面走查、截圖、現場迭代。',
@@ -62,7 +62,7 @@ export const zhTW: Translation = {
       agentTeams: '編排的pr-review團隊：主控 + 審查員 + 自動審批。',
       skills: '程式碼化的工作流 — linear → worktree → PR 一鍵完成。',
       mcp: 'linear、datadog、生產資料庫（唯讀）。',
-      slashCommands: '13+ 個領域特定指令：k8s、發布、問題分類。',
+      slashCommands: '領域特定指令：k8s、發布、問題分類。',
       anthropicSdk: '工具呼叫、提示快取、串流回應。',
     },
     categories: {
@@ -72,7 +72,7 @@ export const zhTW: Translation = {
     },
   },
   track: {
-    kicker: '十年履歷',
+    kicker: '履歷回執',
   },
   roadmap: {
     kicker: '按日期排的里程碑',
@@ -208,7 +208,7 @@ export const zhTW: Translation = {
     status: '目前狀態：接受顧問與獨立開發合作 · 不尋全職',
   },
   footer: {
-    builtWith: '使用 claude code 建構',
+    builtWith: '由 AI agents 建構',
     backToTop: '回到頂部',
   },
 };

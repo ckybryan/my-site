@@ -15,7 +15,7 @@ export const en: Translation = {
     titleLine1: 'Lead engineer at GoBolt.',
     titleLine2: 'Agentic AI in production, not demos.',
     description:
-      '{years} years shipping production systems. Now shipping apps end-to-end with Claude Code.',
+      '{years} years shipping production systems. Now building the platform that lets agents ship them.',
     seeWork: 'see the work',
     getInTouch: 'get in touch',
     stats: {
@@ -29,14 +29,14 @@ export const en: Translation = {
     titleLine1: 'Still shipping,',
     titleLine2: 'end-to-end.',
     blurb:
-      'Solo apps on iOS and web — built to keep the production muscle honest. Full catalog at the studio.',
+      'Solo apps on iOS and web, built to keep the production muscle honest. Full catalog at the studio.',
     cta: 'www.bryanstudio.dev',
   },
   studio: {
     kicker: 'the operator',
     pullQuote:
       'I build the thing, then I build the thing that builds the thing.',
-    bio: 'Toronto-based engineer working across the full stack. Day job: leading architecture and frontend systems at GoBolt. Side work: Bryan Studio, an indie shop shipping iOS and web apps. I write TypeScript, ship with Claude Code, and care about the boring parts — error handling, observability, clear APIs — more than most.',
+    bio: 'Toronto-based engineer working across the full stack. Day job: leading architecture and frontend systems at GoBolt. Side work: Bryan Studio, an indie shop shipping iOS and web apps. I write TypeScript, ship with coding agents, and care more about the boring parts than most: error handling, observability, clear APIs.',
     facts: {
       basedLabel: 'Based',
       basedValue: 'Toronto, Canada',
@@ -54,7 +54,7 @@ export const en: Translation = {
     kicker: 'how i work',
     aiTitle: 'AI-native development.',
     aiIntro:
-      'T3 Code runs Codex, Claude and Grok side by side, with Antigravity for the browser-first work. From spec to ship. Not a typeahead; a teammate.',
+      'T3 Code runs Codex, Claude and Grok side by side, with Antigravity for the browser-first work. From spec to ship. Not a typeahead; a teammate. The rule underneath it: a change proves itself before anyone has to trust it.',
     ai: {
       t3Code: 'one workspace, three agents. spec → plan → implement → ship.',
       antigravity:
@@ -67,7 +67,7 @@ export const en: Translation = {
         'codified workflows — linear → worktree → PR in one command.',
       mcp: 'linear, datadog, production dbs (read-only).',
       slashCommands:
-        '13+ domain-specific commands for k8s, releases, triage.',
+        'domain-specific commands for k8s, releases, triage.',
       anthropicSdk:
         'tool use, prompt caching, streaming responses.',
     },
@@ -78,7 +78,7 @@ export const en: Translation = {
     },
   },
   track: {
-    kicker: 'ten-year receipt',
+    kicker: 'the receipt',
   },
   roadmap: {
     kicker: 'dated milestones',
@@ -221,7 +221,7 @@ export const en: Translation = {
       'Currently: open to advising & indie-dev contracts · not looking FT',
   },
   footer: {
-    builtWith: 'built with claude code',
+    builtWith: 'built with coding agents',
     backToTop: 'back to top',
   },
 };
