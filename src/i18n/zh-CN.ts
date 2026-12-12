@@ -77,7 +77,7 @@ export const zhCN: Translation = {
     kicker: '按日期排的里程碑',
     titleLine1: '已经交付，',
     titleLine2: '按顺序。',
-    intro: '履历背后的发布与晋升，最新的排在最前。每一条日期都来自真实发生的工作。',
+    intro: '履历背后的发布与上线，最新的排在最前。每一条日期都来自真实发生的工作。',
     readNote: '阅读完整记录',
     items: [
       {
@@ -120,28 +120,50 @@ export const zhCN: Translation = {
         detail: '第一批只读 MCP 工具，直接查询仓库实时数据，自助开放给工程团队。',
         href: '/writing/wms-mcp-server/',
       },
-      {
-        date: '2026.09',
-        title: '晋升首席 AI 平台工程师',
-        detail:
-          '接手公司 AI 平台：生产环境 agents、MCP 服务器、首个 LLM 功能，以及工程团队赋能。',
-      },
-      {
-        date: '2021.10',
-        title: '首席软件工程师',
-        detail: '五年主导企业级仓库管理平台：NestJS 后端，以及其上的 React 前端。',
-      },
-      {
-        date: '2018.12',
-        title: '前端负责人',
-        detail: '主导仓库管理前端：扫描优先、适配移动端，为仓库现场而建。',
-      },
-      {
-        date: '2017.11',
-        title: '加入 GoBolt，前端实习生',
-        detail: '从仓库产品的实习开始，一路做到上面的平台工作。',
-      },
     ],
+    earlier: {
+      label: "2026 之前",
+      show: "展开更早的工作",
+      hide: "收起更早的工作",
+      items: [
+        {
+          period: "2021 - 2026",
+          title: "每天在跑的仓库平台",
+          detail:
+            "设计与维护 NestJS/PostgreSQL 后端及其上的 React 前端，支撑多个仓库的日常运营。",
+        },
+        {
+          period: "2021 - 2025",
+          title: "扛得住失败的后台任务",
+          detail:
+            "通用的 worker 模式，带分布式锁、重试与陈旧任务清理，让长时间运行的任务可以排队、恢复并被信任。",
+        },
+        {
+          period: "2021 - 2025",
+          title: "八个环境，一条流水线",
+          detail:
+            "用 Helm 与 ArgoCD 以代码管理 Kubernetes 部署，发布是一次合并，不是一个下午。",
+        },
+        {
+          period: "2018 - 2021",
+          title: "扫描枪优先的前端",
+          detail:
+            "主导仓库界面迁移到 TypeScript 与 hooks，为手持扫描枪与实时更新而设计。",
+        },
+        {
+          period: "2018 - 2021",
+          title: "配送路线规划",
+          detail:
+            "基于 Google Maps API 构建车辆路线规划，服务配送一侧。",
+        },
+        {
+          period: "2017 - 2018",
+          title: "第一款移动应用与官网",
+          detail:
+            "交付公司第一个 React Native 应用，从零搭起官网，并把 Stripe 支付接进前端。",
+        },
+      ],
+    },
   },
   experience: {
     positions: {

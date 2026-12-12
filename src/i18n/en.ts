@@ -84,7 +84,7 @@ export const en: Translation = {
     titleLine1: 'Shipped,',
     titleLine2: 'in order.',
     intro:
-      'The releases and the role changes behind the track record, newest first. Every date is a real one from the work itself.',
+      'The releases behind the track record, newest first. Every date is a real one from the work itself.',
     readNote: 'Read the field note',
     items: [
       {
@@ -129,31 +129,50 @@ export const en: Translation = {
           'The first read-only MCP tools over live warehouse data, shipped self-serve to the engineering team.',
         href: '/writing/wms-mcp-server/',
       },
-      {
-        date: '2026.09',
-        title: 'Promoted to Lead AI Platform Engineer',
-        detail:
-          'Took the AI platform: production agents, the MCP servers, the first LLM feature, and engineer enablement.',
-      },
-      {
-        date: '2021.10',
-        title: 'Lead Software Engineer',
-        detail:
-          'Five years owning the enterprise warehouse management platform: the NestJS backend and the React frontend over it.',
-      },
-      {
-        date: '2018.12',
-        title: 'Lead Frontend Developer',
-        detail:
-          'Led the warehouse management frontend: scanner-first, mobile-ready, built for the warehouse floor.',
-      },
-      {
-        date: '2017.11',
-        title: 'Joined GoBolt as a frontend intern',
-        detail:
-          'Started on the warehouse product as an intern and grew into the platform work above.',
-      },
     ],
+    earlier: {
+      label: "Before 2026",
+      show: "Show earlier work",
+      hide: "Hide earlier work",
+      items: [
+        {
+          period: "2021 - 2026",
+          title: "The warehouse platform that runs the day",
+          detail:
+            "Architected and maintained the NestJS/PostgreSQL backend and the React frontend over it, the system a network of warehouses runs on every day.",
+        },
+        {
+          period: "2021 - 2025",
+          title: "Background work that survives failure",
+          detail:
+            "A generic worker pattern with distributed locking, retries and stale-work cleanup, so long-running jobs could be queued, resumed and trusted.",
+        },
+        {
+          period: "2021 - 2025",
+          title: "Eight environments, one pipeline",
+          detail:
+            "Kubernetes deployments managed as code with Helm and ArgoCD, so a release is a merge rather than an afternoon.",
+        },
+        {
+          period: "2018 - 2021",
+          title: "A scanner-first frontend",
+          detail:
+            "Led the warehouse UI through TypeScript and hooks, built for handheld scanners and real-time updates on the floor.",
+        },
+        {
+          period: "2018 - 2021",
+          title: "Route planning for deliveries",
+          detail:
+            "Built vehicle routing on the Google Maps API for the delivery side of the operation.",
+        },
+        {
+          period: "2017 - 2018",
+          title: "The first mobile app and the public site",
+          detail:
+            "Shipped the first React Native app, built the company site from scratch, and put Stripe checkout in the customer frontend.",
+        },
+      ],
+    },
   },
   experience: {
     positions: {

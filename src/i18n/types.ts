@@ -80,6 +80,16 @@ export interface Translation {
       detail: string;
       href?: string;
     }[];
+    earlier: {
+      label: string;
+      show: string;
+      hide: string;
+      items: {
+        period: string;
+        title: string;
+        detail: string;
+      }[];
+    };
   };
   experience: {
     positions: {
