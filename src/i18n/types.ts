@@ -17,7 +17,6 @@ export interface Translation {
     getInTouch: string;
     stats: {
       yearsAtGoBolt: string;
-      appsLive: string;
       nativeDev: string;
     };
     chineseName?: string;

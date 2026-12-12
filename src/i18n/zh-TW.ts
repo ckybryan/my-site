@@ -21,7 +21,6 @@ export const zhTW: Translation = {
     getInTouch: '聯絡我',
     stats: {
       yearsAtGoBolt: '年 @ GoBolt',
-      appsLive: '款應用上線',
       nativeDev: 'AI原生開發',
     },
   },

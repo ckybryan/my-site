@@ -21,7 +21,6 @@ export const zhCN: Translation = {
     getInTouch: '联系我',
     stats: {
       yearsAtGoBolt: '年 @ GoBolt',
-      appsLive: '款应用上线',
       nativeDev: 'AI原生开发',
     },
   },

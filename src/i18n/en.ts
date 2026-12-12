@@ -20,7 +20,6 @@ export const en: Translation = {
     getInTouch: 'get in touch',
     stats: {
       yearsAtGoBolt: 'yrs @ GoBolt',
-      appsLive: 'apps live',
       nativeDev: 'native dev',
     },
   },

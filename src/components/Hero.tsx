@@ -24,17 +24,11 @@ const Hero: React.FC = () => {
             {t.hero.description.replace('{years}', String(years))}
           </p>
 
-          <div className="grid grid-cols-3 gap-px bg-ink-800 border border-ink-800 max-w-2xl mb-14">
+          <div className="grid grid-cols-2 gap-px bg-ink-800 border border-ink-800 max-w-2xl mb-14">
             <div className="bg-ink-950 p-5">
               <div className="mono text-2xl md:text-3xl text-fg mb-1">{years}+</div>
               <div className="mono-caps text-[10px] text-fg-mute">
                 {t.hero.stats.yearsAtGoBolt}
-              </div>
-            </div>
-            <div className="bg-ink-950 p-5">
-              <div className="mono text-2xl md:text-3xl text-fg mb-1">3</div>
-              <div className="mono-caps text-[10px] text-fg-mute">
-                {t.hero.stats.appsLive}
               </div>
             </div>
             <div className="bg-ink-950 p-5">
